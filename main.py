@@ -1,28 +1,32 @@
-"""Write the expired-session notice, rewritten as one funny, painful line.
+"""One-line entry: the expired session that lost a nearly finished upload."""
 
-The joke is a different incident from variant 1: no idle timer, no typed
-masterpiece. Here the pain is an upload that climbed to 99% before the
-site forgot who was uploading it, and the punchline lands on the last
-words, when the file ends up belonging to Guest.
+# The entry text is built from four narrative beats, kept as separate
+# constants so each part of the line can be reasoned about on its own.
 
-The line is a fixed string: deterministic, stdlib only, no network.
-It is written to /output/entry.txt with no trailing newline, so the file
-holds exactly one line.
-"""
-
-import os
-
-LINE = (
-    "Your session has expired, please log in again: your 2 GB upload "
-    "reached 99%, the site forgot your name, and your file now belongs "
-    "to Guest."
-)
+PART_NOTICE = "Your session has expired, please log in again: "
+PART_UPLOAD = "your 2 GB upload reached 99%, "
+PART_FORGOTTEN = "the site forgot your name, "
+PART_GUEST = "and your file now belongs to Guest."
 
 
-def main() -> None:
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as f:
-        f.write(LINE)
+def join_parts(parts):
+    """Assemble the entry line from its beats, in order, with no separator."""
+    line = ""
+    for part in parts:
+        line += part
+    return line
+
+
+def build_entry():
+    """Return the complete one-line entry text."""
+    beats = [PART_NOTICE, PART_UPLOAD, PART_FORGOTTEN, PART_GUEST]
+    return join_parts(beats)
+
+
+def main():
+    line = build_entry()
+    with open("/output/entry.txt", "w", encoding="utf-8", newline="") as f:
+        f.write(line)
 
 
 if __name__ == "__main__":
